@@ -67,3 +67,79 @@ Be notice, the **GlobalData.mBleIntDataQueue** is used as an argument of **mBleS
     {
       GlobalData.BleControl = new VitalSignsBle(MainActivity.this, mBleEvent);
     }
+
+## Methods
+
+### void connect(String mac)
+
+Connect to the remote device.
+
+**Parameters**
+* mac
+
+  MAC address of the remote device to be connected with.
+
+**Example**
+
+    public void onBleDeviceSelected(String bleDeviceAddress)
+    {
+      if(bleDeviceAddress == null)
+      {
+        /// [AT-PM] : Re-scan the BLE device ; 10/24/2016
+        Log.d(LOG_TAG, "No device selected");
+        return;
+      }
+
+      /// [AT-PM] : Connect BLE device ; 10/24/2016
+      GlobalData.BleControl.connect(bleDeviceAddress);
+    }
+
+### void destroy()
+
+Called when the VitalSignsBle has to be destroyed.
+It has to be called when the VitalSignsBle been removed.
+
+**Example**
+
+    @Override
+    protected void onDestroy()
+    {
+      super.onDestroy();
+
+      if(GlobalData.BleControl != null)
+      {
+        GlobalData.BleControl.destroy();
+      }
+    }
+
+### void disconnect()
+
+Disconnect the remote device.
+
+**Example**
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item)
+    {
+      // Handle action bar item clicks here. The action bar will
+      // automatically handle clicks on the Home/Up button, so long
+      // as you specify a parent activity in AndroidManifest.xml.
+      int id = item.getItemId();
+
+      //noinspection SimplifiableIfStatement
+      if(id == R.id.action_scan_ble_device)
+      {
+        if(GlobalData.requestPermissionForAndroidM(this))
+        {
+          Log.d(LOG_TAG, "scanBle @ onOptionsItemSelected()");
+          scanBle();
+        }
+        return (true);
+      }
+      if(id == R.id.action_disconnect)
+      {
+        GlobalData.BleControl.disconnect();
+      }
+
+      return super.onOptionsItemSelected(item);
+    }
