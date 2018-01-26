@@ -36,11 +36,11 @@ This interface function is called when any disconnecting event is received from 
 * bleTransmitTimeout, and
 * bleAckError.
 
-The detail information of above event will be discussed in the [Interface:BleCmdService.OnServiceListener](https://github.com/allenklteng/DemoHolter/wiki/Interface-:-BleCmdService.OnErrorListener) page.
+The detail information of above event will be discussed in the [Interface:BleCmdService.OnErrorListener](https://github.com/allenklteng/DemoHolter/wiki/Interface-:-BleCmdService.OnErrorListener) page.
 
 ### void onConnect()
 
-This interface function is called when bleReadyToGetData event is received from SDK. The detail information about this event will be discussed in the [Interface:BleCmdService.OnServiceListener](https://github.com/allenklteng/DemoHolter/wiki/Interface-:-BleCmdService.OnErrorListener) page.
+This interface function is called when bleReadyToGetData event is received from SDK. The detail information about this event will be discussed in the [Interface:BleCmdService.OnErrorListener](https://github.com/allenklteng/DemoHolter/wiki/Interface-:-BleCmdService.OnErrorListener) page.
 
 ## Public Constructor
 
