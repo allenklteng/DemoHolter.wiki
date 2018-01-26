@@ -143,3 +143,71 @@ Disconnect the remote device.
 
       return super.onOptionsItemSelected(item);
     }
+
+### boolean isConnect()
+
+It is used to check there is any connection established.
+
+**Return**
+Return _true_ if there is a connection established.
+
+**Example**
+
+    /// [AT-PM] : Check connected ; 06/16/2017
+      if(!GlobalData.BleControl.isConnect())
+      {
+        GlobalData.showToast(mActivity, "Blood pressure measurement -> STOPPED", Toast.LENGTH_SHORT);
+        return;
+      }
+
+### int sampleRate()
+
+Get the sample rate of the remote device.
+
+**Return**
+Return the sample rate in unit of samples per second.
+
+**Example**
+
+    /// Alloc buffer size
+    iDataBufferSize = MAX_DATA_SECOND * GlobalData.BleControl.sampleRate();
+
+    for(int idx = 0; idx < iDevPttCH; idx++) {
+      rawDataArrayList.add(new RingBuffer<Integer>(iDataBufferSize));
+    }
+
+
+### void start()
+
+It is used to start the measurement of the remote device.
+
+**Example**
+
+    captureBleDataThread = new HandlerThread("Capture BLE Data Thread", Process.THREAD_PRIORITY_BACKGROUND);
+    captureBleDataThread.start();
+    captureBleDataThreadHandler = new Handler(captureBleDataThread.getLooper());
+    captureBleDataThreadHandler.postDelayed(captureBleDataThreadRunnable, CAPTURE_BLE_INIT_TIME);
+    RunCapture = true;
+
+    /// [AT-PM] : Start BLE ; 10/25/2016
+    GlobalData.BleControl.start();
+
+### void stop()
+
+It is used to stop the measurement of the remote device
+
+**Example**
+
+    /// [AT-PM] : Stop BLE ; 10/25/2016
+    GlobalData.BleControl.stop(new VitalSignsBle.BleStop()
+    {
+      @Override
+      public void onStop()
+      {
+        /// [AT-PM] : Stop DSP ; 10/25/2016
+        DSP.Stop();
+
+        waitDspExecuteCompleteHandler.postDelayed(waitDspExecuteCompleteRunnable, WAIT_DSP_EXECUTE_COMPLETE_INIT_DELAY);
+        Log.d(LOG_TAG , "CAPTURE THREAD =====> STOPPED");
+      }
+    });
