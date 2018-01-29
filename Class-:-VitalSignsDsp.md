@@ -220,3 +220,105 @@ Return the total data count of the ECG waveform.
     VSDsp.PrepareJniData(startTimeInMilliSecond, drawChartAccumulateTime,
                            Constant.LEAD_TYPE.LEAD_1, Constant.LEAD_TYPE.LEAD_2, Constant.LEAD_TYPE.LEAD_3,
                            Constant.LINE_TYPE.FILTER, Constant.LINE_TYPE.FILTER, Constant.LINE_TYPE.FILTER);
+
+### float [] GetDrawLead1()
+
+Get data from DSP for drawing lead 1.
+
+**Return Value**
+
+Array of the ECG lead 1 waveform.
+
+**Example**
+
+    chartData[0] = VSDsp.GetDrawLead1();
+    chartData[1] = VSDsp.GetDrawLead2();
+    chartData[2] = VSDsp.GetDrawLead3();
+
+### float [] GetDrawLead2()
+
+Get data from DSP for drawing lead 2.
+
+**Return Value**
+
+Array of the ECG lead 2 waveform.
+
+**Example**
+
+    chartData[0] = VSDsp.GetDrawLead1();
+    chartData[1] = VSDsp.GetDrawLead2();
+    chartData[2] = VSDsp.GetDrawLead3();
+
+### float [] GetDrawLead3()
+
+Get data from DSP for drawing lead 3.
+
+**Return Value**
+
+Array of the ECG lead 3 waveform.
+
+**Example**
+
+    chartData[0] = VSDsp.GetDrawLead1();
+    chartData[1] = VSDsp.GetDrawLead2();
+    chartData[2] = VSDsp.GetDrawLead3();
+
+### float GetHeartRateAvg()
+
+Get heart rate's average data from DSP.
+
+**Return Value**
+
+Return heart rate average value.
+
+**Example**
+
+    int nHeartRate;
+
+    nHeartRate      = (int)VSDsp.GetHeartRateAvg();
+    if (nHeartRate <= 0) {
+      heartRateText.setText("0");
+    }
+    else {
+      heartRateText.setText(String.valueOf(nHeartRate));
+    }
+
+### int GetOutputRate()
+
+Get sample rate from DSP for drawing chart.
+
+**Return Value**
+
+Return sample rate value.
+
+**Example**
+
+    /// Start draw chart
+    chartManagement.startToDrawChart(VSDsp.GetOutputRate());
+
+### float GetAccumulateTimeInMilliSecond()
+
+Get DSP's accumulate time for drawing chart, unit in ms.
+
+**Return Value**
+
+Return DSP's accumulate time.
+
+**Example**
+
+    float startTimeInMilliSecond;
+    drawChartAccumulateTime = (float)((System.nanoTime() - startRecordTime) / NANOSECOND_TO_MILLISECOND);
+    if(drawChartAccumulateTime > VSDsp.GetAccumulateTimeInMilliSecond()){
+      drawChartAccumulateTime = VSDsp.GetAccumulateTimeInMilliSecond();
+    }
+    /// Get data from queue
+    if(drawChartAccumulateTime < xWindowRange[0] * MILLISECOND_TO_SECOND) {
+      startTimeInMilliSecond = 0;
+    }else{
+      startTimeInMilliSecond = drawChartAccumulateTime - xWindowRange[0] * MILLISECOND_TO_SECOND;
+    }
+
+    VSDsp.PrepareJniData(startTimeInMilliSecond, drawChartAccumulateTime,
+                           Constant.LEAD_TYPE.LEAD_1, Constant.LEAD_TYPE.LEAD_2, Constant.LEAD_TYPE.LEAD_3,
+                           Constant.LINE_TYPE.FILTER, Constant.LINE_TYPE.FILTER, Constant.LINE_TYPE.FILTER);
+
