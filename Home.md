@@ -14,11 +14,10 @@ It takes over all the BLE connection related operation, and retrieves the data f
 
 It is used to hook the DSP APIs in SDK.
 
-It has three handlers to make the DSP work normally.
+It has two handlers to make the DSP work normally.
 
-1. DspThreadHandler, where dspThreadRunnable is running on
-2. UpdateResultHandler, where updateResultRunnable is running on
-3. AutoStopHandler, where autoStopProc is running on
+1. captureBleDataThreadHandler, where captureBleDataThreadRunnable is running on
+2. waitDspExecuteCompleteHandler, where waitDspExecuteCompleteRunnable is running on
 
 The data is read from **GlobalData.mBleIntDataQueue**, which is registered in **VitalSignsBle** to receive the data from BLE.
 
