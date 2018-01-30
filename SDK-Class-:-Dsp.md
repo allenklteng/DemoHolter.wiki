@@ -2,11 +2,11 @@
 
 It provides the ECG measurement in SDK.
 
-In order to provide distinct ECG measurement, the basic user information has to be set into DSP via  SetLowPassFilter(), SetHighPassFilter(), SetNotch50HzFilter(), and SetNotch50HzFilter() APIs, and just call Start() to start the DSP.
+In order to provide distinct ECG measurement, the basic user information has to be set into DSP via **SetLowPassFilter()**, **SetHighPassFilter()**, **SetNotch50HzFilter()**, and **SetNotch50HzFilter()** APIs, and just call Start() to start the DSP.
 
-When the measurement is done, just call Stop() to stop the DSP.
+When the measurement is done, just call **Stop()** to stop the DSP.
 
-During the measurement, the measured ADC codes from BLE device is set into Execute(), and the DSP will do measurement immediately. The bio-signal information, such as limb leads and heart rate, can be read via series of APIs like GetLead1Y(), and GetHeartRateAvg().
+During the measurement, the measured ADC codes from BLE device is set into Execute(), and the DSP will do measurement immediately. The bio-signal information, such as limb leads and heart rate, can be read via series of APIs like **GetLead1Y()**, and **GetHeartRateAvg()**.
 
 It is suggested to start DSP before sending START command to BLE device, and stop DSP after sending STOP command to BLE device.
 
