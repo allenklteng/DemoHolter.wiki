@@ -23,12 +23,12 @@ The data is read from **GlobalData.mBleIntDataQueue**, which is registered in **
 
 ## [SDK Class : Dsp](https://github.com/allenklteng/DemoHolter/wiki/SDK-Class-:-Dsp)
 
-It provides the blood pressure calculation in SDK.
+It provides the ECG measurement in SDK.
 
-In order to provide accurate blood pressure calculation, the basic user information has to be set into DSP via SetUserInfo(), SetMeasInfo(), and SetInitValue() APIs, and just call Start() to start the DSP.
+In order to provide distinct ECG measurement, the basic user information has to be set into DSP via  SetLowPassFilter(), SetHighPassFilter(), SetNotch50HzFilter(), and SetNotch50HzFilter() APIs, and just call Start() to start the DSP.
 
 When the measurement is done, just call Stop() to stop the DSP.
 
-During the measurement, the measured ADC codes from BLE device is set into Execute(), and the DSP will do calculation immediately. The bio-signal information, such as blood pressure and heart rate, can be read via series of APIs like GetSbp(), GetDbp(), and GetHeartRate() after executing UpdateView() with a specified time window. Or, you can just implement the OnSendBPInfoEvent interface to receive the bio-signal information every second.
+During the measurement, the measured ADC codes from BLE device is set into Execute(), and the DSP will do measurement immediately. The bio-signal information, such as limb leads and heart rate, can be read via series of APIs like GetLead1Y(), and GetHeartRateAvg().
 
 It is suggested to start DSP before sending START command to BLE device, and stop DSP after sending STOP command to BLE device.
